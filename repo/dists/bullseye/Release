@@ -1,18 +1,18 @@
 Suite: bullseye
 Codename: bullseye
-Date: Wed, 09 Dec 2026 21:10:19 UTC
+Date: Wed, 09 Dec 2026 21:12:49 UTC
 Architectures: amd64
 Components: main
 Description: greensec/build-nginx
 MD5Sum:
- 3b364462212ac19d192d4b7b3819069f 1510 main/binary-amd64/Packages
- 6485da2ca4bae295120f51b3e3ecf9ea 787 main/binary-amd64/Packages.gz
+ ecb3aab9c2ffbd590d42c1333190b076 1510 main/binary-amd64/Packages
+ 4bbe6ff3f612706fcfcf6cbf2321b46d 788 main/binary-amd64/Packages.gz
  c314572d4066c6781364690e6189c9ca 88 main/binary-amd64/Release
 SHA1:
- 552bf86faf450811d5e5199f0fa2f1bbdc1c9d48 1510 main/binary-amd64/Packages
- e87354d100135709aa77d2365348fde51114929c 787 main/binary-amd64/Packages.gz
+ 6dcdf66cc713f18c2e6476be0f241a71484a1aa5 1510 main/binary-amd64/Packages
+ 392c1f539918ecb1d27da86d8f00ec67beaa0430 788 main/binary-amd64/Packages.gz
  e597b381489564bb06ef9cf157ac729c307f111a 88 main/binary-amd64/Release
 SHA256:
- 9156e928699baa7afc8df2418402a11b0eb218935a37e660354d97d2b5d67fa0 1510 main/binary-amd64/Packages
- 3ed769c2987b73df674c86cd891ec64024e381f644d35404a5165fcd78082ca2 787 main/binary-amd64/Packages.gz
+ 365394251aaa7475421a7d082186aceba60c59aab5e2d600b22e12f8bbf80aaa 1510 main/binary-amd64/Packages
+ 00766593d28e87179ce5540f24251015837ff9af14482ec9249121f357d7167a 788 main/binary-amd64/Packages.gz
  a9aa057f522184158b8b306b608afdbc2765c1c5d376427770860cdddd6c2f3f 88 main/binary-amd64/Release

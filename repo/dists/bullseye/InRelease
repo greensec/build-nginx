@@ -3,35 +3,35 @@ Hash: SHA512
 
 Suite: bullseye
 Codename: bullseye
-Date: Wed, 09 Dec 2026 21:10:19 UTC
+Date: Wed, 09 Dec 2026 21:12:49 UTC
 Architectures: amd64
 Components: main
 Description: greensec/build-nginx
 MD5Sum:
- 3b364462212ac19d192d4b7b3819069f 1510 main/binary-amd64/Packages
- 6485da2ca4bae295120f51b3e3ecf9ea 787 main/binary-amd64/Packages.gz
+ ecb3aab9c2ffbd590d42c1333190b076 1510 main/binary-amd64/Packages
+ 4bbe6ff3f612706fcfcf6cbf2321b46d 788 main/binary-amd64/Packages.gz
  c314572d4066c6781364690e6189c9ca 88 main/binary-amd64/Release
 SHA1:
- 552bf86faf450811d5e5199f0fa2f1bbdc1c9d48 1510 main/binary-amd64/Packages
- e87354d100135709aa77d2365348fde51114929c 787 main/binary-amd64/Packages.gz
+ 6dcdf66cc713f18c2e6476be0f241a71484a1aa5 1510 main/binary-amd64/Packages
+ 392c1f539918ecb1d27da86d8f00ec67beaa0430 788 main/binary-amd64/Packages.gz
  e597b381489564bb06ef9cf157ac729c307f111a 88 main/binary-amd64/Release
 SHA256:
- 9156e928699baa7afc8df2418402a11b0eb218935a37e660354d97d2b5d67fa0 1510 main/binary-amd64/Packages
- 3ed769c2987b73df674c86cd891ec64024e381f644d35404a5165fcd78082ca2 787 main/binary-amd64/Packages.gz
+ 365394251aaa7475421a7d082186aceba60c59aab5e2d600b22e12f8bbf80aaa 1510 main/binary-amd64/Packages
+ 00766593d28e87179ce5540f24251015837ff9af14482ec9249121f357d7167a 788 main/binary-amd64/Packages.gz
  a9aa057f522184158b8b306b608afdbc2765c1c5d376427770860cdddd6c2f3f 88 main/binary-amd64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEkT0jNCRZ7tNCqnwGtvyJvL3UkzYFAmsZw7sACgkQtvyJvL3U
-kzaIiA/8CoxdODbVGdWxkg8YDim9oijQZJ6VrvaleGZaQnZFYKNPc/oPXovJM+OZ
-l5ByE73jyMgzHw2zvWRuQWR/XDVPfhyfSJ4IPbYl9VnJwyAilztGWyHMLmP/xszv
-Ar3ts7puDqBZIJ5Cnk4bHdI8Y024FVUcxGQuCGDakQt39YQ038Xw3yQgrYOjNy9L
-v+LgwPsa+adCxI42Wbv9LFS9qHpwVZfZgwY9hxOmCw2J2zqnS6dGDxK5OatIpGPN
-+je/vRH9IPPhAqCAuROVNn/GWWMXT7kPLC5MVVhGSZI54L4oWQHCEnL/CSstFcah
-/4eA1DrvVp8ifIXrJQlz1N55a6TUw4E/gqaHiA2dnp5qDAvxTBkCyirxTqo98U5y
-2UHli92wfFNZ3eskhuVYDzYgbds/mfH9NRGEsP2pAYKGodPfP7PSOhkkX+ajBMJR
-Fd4S2/5UMqNdcDe8GPK32Co1jmbjs7wc0eE6t0t/HL0CUTEuheVJXtkYV8HwCr+w
-e1fJhbJqu3ZJ30bVvNLLhke4XRKmobp6uQoZwHJ7oPnO7OQP9MSwaIUkSOC62jFI
-aLC4mZ/RKL7/OgMzyMARxtWlrJ7gmtfmx+7DFjH1dyXfMRKNO5Rk7dOkzUkp3jsP
-tWP1ZMffQXtUaQIwSj32TbVgW5DOn/EGv5h+yKhz/7v4keouxXU=
-=BlwT
+iQIzBAEBCgAdFiEEkT0jNCRZ7tNCqnwGtvyJvL3UkzYFAmsZxFEACgkQtvyJvL3U
+kzZEQRAAk/MA3BW96uBXOgaocAIp4IH0iAQZEdmLAECbVsSuS2b5eBAPcPZMZx1M
+Z850eMSyNNznhFp7XvOlca+fRLyO1JV7UHKF5wZx9fbJL+I7MtqKxQoCRqSR1wYM
+OJqQWk/jso84DIeETNiP3Ctmk9EWgN5hF0XqTNfCwpEzQsIQvq3lPVvl6hZboASm
+xsO/K5f5QRGfKnw84+7By9kOwxoUyZDmlvNBcb4Vq/GbPSF57sZM/IE/GKnzPkVt
+2iJ6C0vFZ/aE/tImV9YMcRyJMAlKFg84g0RjzG2NO6JfWRoXzFeUx8OBy82MP5t/
+ScQOzpYammVjwJKc+6Mjvh/xD+dQKFZdgS+vDecdXsF3J73NmzThDGrFSEopHJis
+sP2frXSIE9Kjr46/4Z6qCxR6GX8P/ID6k7x37tdDqYffyYHH6GM49JpUUSHtw6jj
+qEBx+arjpm2wWyTGqCjTUIIoryHy10YcvJrZfxfQxogyuz9V9neFVh91NEucE2wY
+IulRhtBHpqGzigOZ8l13Jj6AcxkzT2apA7X3mfeLQDCNEu0QrfjMRLB3ZS6RZ289
+GYC+mQgjuKCfj78f0eGmWti8eWHxfuvTXeiPGg3abVU5msHYtlhi/Pj0g1KukKLj
+peg5p4RVd/naLaWOruML2g5iXItP80PA1MVQikSNLXlhFTPnaWI=
+=KP0/
 -----END PGP SIGNATURE-----

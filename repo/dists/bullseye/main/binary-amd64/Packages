@@ -1,5 +1,5 @@
 Package: nginx
-Version: 1.30.8-1~bullseye
+Version: 1.30.9-1~bullseye
 Architecture: amd64
 Maintainer: NGINX Packaging <nginx-packaging@f5.com>
 Installed-Size: 3333
@@ -7,35 +7,35 @@ Depends: libc6 (>= 2.28), libcrypt1 (>= 1:4.1.0), libpcre2-8-0 (>= 10.22), libss
 Recommends: logrotate
 Conflicts: nginx-common, nginx-core
 Replaces: nginx-common, nginx-core
-Provides: httpd, nginx, nginx-r1.30.8
+Provides: httpd, nginx, nginx-r1.30.9
 Homepage: https://nginx.org
 Priority: optional
 Section: httpd
-Filename: pool/main/n/nginx/nginx_1.30.8-1~bullseye_amd64.deb
-Size: 973688
-SHA256: 1ef6b55f6c6683bcc5a6a9e138945d3e3778084157aa682875c0a5a7b37219fa
-SHA1: 2b5108fb7bf3e8003e16204de7ed5cd1d15afab2
-MD5sum: 40769bc30cd44433d0f034c40e927aa2
+Filename: pool/main/n/nginx/nginx_1.30.9-1~bullseye_amd64.deb
+Size: 975076
+SHA256: b520f73cc59cf71ba0346f4a6f1a3365205dc482fd293e9ace2546b9c6c7c689
+SHA1: a5825ae8d3caa2a0238f430a1f93bdfc0ffc4f59
+MD5sum: f90f7e483b90e15485b71fa935f9dd5d
 Description: high performance web server
  nginx [engine x] is an HTTP and reverse proxy server, as well as
  a mail proxy server.
 
 Package: nginx-dbg
 Source: nginx
-Version: 1.30.8-1~bullseye
+Version: 1.30.9-1~bullseye
 Architecture: amd64
 Maintainer: NGINX Packaging <nginx-packaging@f5.com>
-Installed-Size: 6289
-Depends: nginx (= 1.30.8-1~bullseye)
+Installed-Size: 6291
+Depends: nginx (= 1.30.9-1~bullseye)
 Homepage: https://nginx.org
 Priority: optional
 Section: debug
-Filename: pool/main/n/nginx/nginx-dbg_1.30.8-1~bullseye_amd64.deb
-Size: 5949736
-SHA256: 3709a326219aeb87fded8dc6dbd6086dd531846577528d48752b1dd3c21f00af
-SHA1: 91ee907d20014d6f6e8f874b01d49c3a46cffef8
-MD5sum: bbd7dba7ce64a12dc0b3145e4b40e7e5
+Filename: pool/main/n/nginx/nginx-dbg_1.30.9-1~bullseye_amd64.deb
+Size: 5951336
+SHA256: f0b47c433345dc2220eb36c70eb07280f240c67e16da4c7d2fe1310ec88f7329
+SHA1: 0ffca90d039e134a2faff27c066a96b67d3f863b
+MD5sum: 62a15d28c30a701cd9afe64b133c175b
 Description: nginx debug symbols
  This package contains the debugging symbols for nginx.
-Build-Ids: f5e0ab21dc03f7e2512f1f72c758f9e2d857ab00 fcbdd7ce6c8f294d582999be3310078cff8add33
+Build-Ids: 02a6a08d7659a7be9aa177ad16956df5ba765c53 0c1cf12d084fd0db7188adb4b894f15cd4bdb902
 

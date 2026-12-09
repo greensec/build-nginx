@@ -3,7 +3,7 @@ Hash: SHA512
 
 Suite: buster
 Codename: buster
-Date: Wed, 09 Dec 2026 21:10:19 UTC
+Date: Wed, 09 Dec 2026 21:12:49 UTC
 Architectures: amd64
 Components: main
 Description: greensec/build-nginx
@@ -21,17 +21,17 @@ SHA256:
  c163819459f701e59227b2e6a26da5e0c5788aff8e316607170accce78e23ff0 86 main/binary-amd64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEkT0jNCRZ7tNCqnwGtvyJvL3UkzYFAmsZw7sACgkQtvyJvL3U
-kzZTFg//XT0wQX2zKdTcoOmRBTRMe5NzuWR3qZ5Z2RKpmIC3nWqqyrzanBwcsBLh
-teReTMatzltPAzzym7GA8+uHGl7uuUUOr+SJLUH7ysWJRfGOyN+cj8wzUBt9aT54
-wi5baVaTagc+REhRR37cjwnHMjJT+5YzbKjOyvdJpzsth2IaFTudWz0zODPq0vmt
-wtSD4V+s6HczTpwWr6UJ4TZ6tyruaOs2DojIPVHb7vfu4m//HeNrrSd91p3cIg0a
-l8lt8W2Vsd+UsOk3+dE67wREDu/QI5wSQ6IwRaLU8zNsNZUdb/tCBPFmOeJCkjVO
-EO0LiN4SsCd7o1MjcPByCOmjddhxZ+O4lEpUPZeS/hMl4sR0bxDa54je2LAbmMFd
-O+tiPHLFGhY4Lcm1dkUcocTebrzjdjoUerrR2fweAnw6ymOS0beslWDPkbkRUJ5L
-DTK711yHZIra9/3QgGwcW1D3vRION9mm4IUILWjpQlmlTvdnYCDPB3UBvWt1blr7
-iExPhquzgkdf4UuX+VJwRf27xW+AF1EylNVmD/JrPMBuKjr52Q75ANe4n1XUWzcW
-A3bMG3uC4payOsmt8HC28zzfiM1PdynPzPj45tZYjIvBtv7dwZq5OYpgdRNBdQhs
-YElXO/KV4fNDw9pjh+TmmTR/8UwEbWL3TZ/fXSmvbiRiSjYlW08=
-=vfM0
+iQIzBAEBCgAdFiEEkT0jNCRZ7tNCqnwGtvyJvL3UkzYFAmsZxFEACgkQtvyJvL3U
+kzaGxhAAmBxUOjs58j2ivpXx/ys/UbNbgy4l/UYurc2Wa/MWL2n3IW2JMIj1pagc
+1xsBR8LA9eLYVmoOQxC9P4vMdJPrCecI6bOrZ2VozdkzPJSiqOffBflhjhVY+KZZ
+hhGStorctBCgNxm1SO9h0vYSRvObFbL4/Ww1pfl2lnnPbK4kC11pzEG0OadZ01wc
+/9DQalIwb9DoRlpQ10NfbXmDQC/E9Ls1O/QzEl+wsZtRDOLR93PB6tpO4ja0ok/U
+b0Rbz4TDlGJZ9pEuDNxG/K4JuYMhwcfTAOJB8GiLvLYODqIOL+L6BwBwIGaEvA0V
+zJ9s8yuxkkGYpYl4PemleW0GeoVl0+Tp3vGQwVTsJvugzJhKZShgNCT+95NX8Xvj
+HJyviifmH48E8Pe3lTvY+ihnTljcCqdTceHDKDznQEqXCL7CVgp47QSI+kIwi8i9
+7viiVyl1PKKjuzGMLFPdsqTFsLtHPgmAGBrpL97piyq/w22z9vlH30UnZF2Rw7zl
+X8LIZ0adlSQbLNMSHMXWROruQse96knC2R/t4BLWsvIyl0tAo1H0UZG/GtPlpotB
+x8idB3Aks77X3PmShoNRpQJE9WWe1B2peoMXrNA04GYYmbVhpQZ5y+fViBzuNkjG
+iyIrhJoutkRYYW6RF2qYeWHceCDLAsT3CgSbZ2IOYsimFpj1/Yo=
+=9dkk
 -----END PGP SIGNATURE-----
