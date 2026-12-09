@@ -1,5 +1,5 @@
 Package: nginx
-Version: 1.30.8-1~stretch
+Version: 1.30.9-1~stretch
 Architecture: amd64
 Maintainer: NGINX Packaging <nginx-packaging@f5.com>
 Installed-Size: 3309
@@ -7,35 +7,35 @@ Depends: libc6 (>= 2.17), libpcre2-8-0, libssl1.1 (>= 1.1.0), zlib1g (>= 1:1.1.4
 Recommends: logrotate
 Conflicts: nginx-common, nginx-core
 Replaces: nginx-common, nginx-core
-Provides: httpd, nginx, nginx-r1.30.8
+Provides: httpd, nginx, nginx-r1.30.9
 Homepage: https://nginx.org
 Priority: optional
 Section: httpd
-Filename: pool/main/n/nginx/nginx_1.30.8-1~stretch_amd64.deb
-Size: 962642
-SHA256: daf9862af380d185782b0fb40a9e59d490d514f88e0aa08964b025d8c4c3350e
-SHA1: 7ff0f659ffa3811b01cd3c0596a01e64c9abb166
-MD5sum: e34ec8358c8f7f727b13a3bae1ed6fe7
+Filename: pool/main/n/nginx/nginx_1.30.9-1~stretch_amd64.deb
+Size: 963458
+SHA256: c311334bb0c5bc726c3cc88165a086517b2a28e04718d4a3c69d0cec2b625ad6
+SHA1: 49b5aa2c949813bf77b321bdffeded7136022df4
+MD5sum: e0eead917e029d455891eb0f640efefd
 Description: high performance web server
  nginx [engine x] is an HTTP and reverse proxy server, as well as
  a mail proxy server.
 
 Package: nginx-dbg
 Source: nginx
-Version: 1.30.8-1~stretch
+Version: 1.30.9-1~stretch
 Architecture: amd64
 Maintainer: NGINX Packaging <nginx-packaging@f5.com>
-Installed-Size: 6657
-Depends: nginx (= 1.30.8-1~stretch)
+Installed-Size: 6658
+Depends: nginx (= 1.30.9-1~stretch)
 Homepage: https://nginx.org
 Priority: optional
 Section: debug
-Filename: pool/main/n/nginx/nginx-dbg_1.30.8-1~stretch_amd64.deb
-Size: 6256710
-SHA256: 4a585842bb10100a8e8759208800b22144a383aad0e791477814bcc7a46733fb
-SHA1: f16375e01621a1b79b81df8f813f1deb3dab4e38
-MD5sum: 4e450cc48eb4fbb0215c54e43e8453e2
+Filename: pool/main/n/nginx/nginx-dbg_1.30.9-1~stretch_amd64.deb
+Size: 6256304
+SHA256: 4d47b21ed5ad634f959d4755936901f38e1c54bcc7405c84961a750164927c4c
+SHA1: b7233766d20249c8eca726fa904923861722ce4f
+MD5sum: 399aecd5c9b705c808ac164d25077aed
 Description: nginx debug symbols
  This package contains the debugging symbols for nginx.
-Build-Ids: 9238f90de56e89b3e94bedb23068f71cd0e996df c737cc976c6ab0b30dd57836369d466b18dd47d5
+Build-Ids: 014a0cc59dba36b792530892600fc6b4ba8b3449 ff699c1ee4ec2e864e860ba22567a2eec12c0ea6
 
