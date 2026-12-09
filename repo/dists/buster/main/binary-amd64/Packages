@@ -1,5 +1,5 @@
 Package: nginx
-Version: 1.30.8-1~buster
+Version: 1.30.9-1~buster
 Architecture: amd64
 Maintainer: NGINX Packaging <nginx-packaging@f5.com>
 Installed-Size: 3317
@@ -7,35 +7,35 @@ Depends: libc6 (>= 2.28), libpcre2-8-0 (>= 10.32), libssl1.1 (>= 1.1.1), zlib1g 
 Recommends: logrotate
 Conflicts: nginx-common, nginx-core
 Replaces: nginx-common, nginx-core
-Provides: httpd, nginx, nginx-r1.30.8
+Provides: httpd, nginx, nginx-r1.30.9
 Homepage: https://nginx.org
 Priority: optional
 Section: httpd
-Filename: pool/main/n/nginx/nginx_1.30.8-1~buster_amd64.deb
-Size: 975676
-SHA256: 438b597e9ac07898303d3eb19444baf6d15dd4ddec22eec182806f063b9e6615
-SHA1: 5ab29523475bf5ee1f606037eea368e704ede694
-MD5sum: 09a6cc551eca0860a4fb48c36989a875
+Filename: pool/main/n/nginx/nginx_1.30.9-1~buster_amd64.deb
+Size: 977428
+SHA256: 9f30081d256df9dc55d4887821f1f775677ad9a7af47581ad915b739dc26e3fa
+SHA1: dc2824f1d765419674712f5eb11d386155fa70bf
+MD5sum: ca2347951077d636310e47f52a1d2e21
 Description: high performance web server
  nginx [engine x] is an HTTP and reverse proxy server, as well as
  a mail proxy server.
 
 Package: nginx-dbg
 Source: nginx
-Version: 1.30.8-1~buster
+Version: 1.30.9-1~buster
 Architecture: amd64
 Maintainer: NGINX Packaging <nginx-packaging@f5.com>
-Installed-Size: 7636
-Depends: nginx (= 1.30.8-1~buster)
+Installed-Size: 7637
+Depends: nginx (= 1.30.9-1~buster)
 Homepage: https://nginx.org
 Priority: optional
 Section: debug
-Filename: pool/main/n/nginx/nginx-dbg_1.30.8-1~buster_amd64.deb
-Size: 7242340
-SHA256: d91828c0d8fc8204bb1830cc13a036c9f309209092a89655ae9b27cd8a7bf424
-SHA1: baf1862fcdd6d3f245bdd34f7951b319cde1f7e6
-MD5sum: 0861e58ed75fedeb9d99b15d71c1a197
+Filename: pool/main/n/nginx/nginx-dbg_1.30.9-1~buster_amd64.deb
+Size: 7239520
+SHA256: edcbe65e9c0b456a1962a0909ea80c9d675536334a281444893447fd2535f261
+SHA1: fcb6d3bd63ba9a3239970b719476969656d8de8f
+MD5sum: ce459b097548d6b89f07f042d968a581
 Description: nginx debug symbols
  This package contains the debugging symbols for nginx.
-Build-Ids: 7146f3c0f30120f2ffa9821b5c6ff12ad3a716cb 83aaf3d9554c48e2987af6ddc73a860c66ca666f
+Build-Ids: 7547772d45820207927e49f2614bc90b94103f27 8d0ec278072cd3d07b4e49db18d04c82d3b0953e
 
