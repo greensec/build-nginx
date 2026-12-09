@@ -1,40 +1,40 @@
 Package: nginx
-Version: 1.30.8-1~jessie
+Version: 1.30.9-1~jessie
 Architecture: amd64
 Maintainer: NGINX Packaging <nginx-packaging@f5.com>
-Installed-Size: 3383
+Installed-Size: 3384
 Depends: libc6 (>= 2.17), libpcre3 (>= 1:8.35), libssl1.0.0 (>= 1.0.0), zlib1g (>= 1:1.1.4), lsb-base (>= 3.0-6)
 Recommends: logrotate
 Conflicts: nginx-common, nginx-core
 Replaces: nginx-common, nginx-core
-Provides: httpd, nginx, nginx-r1.30.8
+Provides: httpd, nginx, nginx-r1.30.9
 Homepage: https://nginx.org
 Priority: optional
 Section: httpd
-Filename: pool/main/n/nginx/nginx_1.30.8-1~jessie_amd64.deb
-Size: 953552
-SHA256: 4ead800584b528cbc62002670e55192aa91d238148468be989a310597f7718ce
-SHA1: ba536dab099f27653ad95d63761319d41d2124e5
-MD5sum: 5cb7f7ccf384c2689e53ba8494f49583
+Filename: pool/main/n/nginx/nginx_1.30.9-1~jessie_amd64.deb
+Size: 954394
+SHA256: 1e52efe2fc728185f14549c95cdefc401113dea3812d56b88b9f97c5d5ecac7d
+SHA1: 9d8223d4716dbed74920b1eef5f29ca04d2490a3
+MD5sum: 4f109330aceaea9cd92de76a24882638
 Description: high performance web server
  nginx [engine x] is an HTTP and reverse proxy server, as well as
  a mail proxy server.
 
 Package: nginx-dbg
 Source: nginx
-Version: 1.30.8-1~jessie
+Version: 1.30.9-1~jessie
 Architecture: amd64
 Maintainer: NGINX Packaging <nginx-packaging@f5.com>
-Installed-Size: 8623
-Depends: nginx (= 1.30.8-1~jessie)
+Installed-Size: 8626
+Depends: nginx (= 1.30.9-1~jessie)
 Homepage: https://nginx.org
 Priority: optional
 Section: debug
-Filename: pool/main/n/nginx/nginx-dbg_1.30.8-1~jessie_amd64.deb
-Size: 8244582
-SHA256: f8e01d6ea6f652cd5a0366f9e2df292209f3e78be77f84861df25685317ea70c
-SHA1: 11134253dee662333ae482fdc0234391e6c5f885
-MD5sum: ba55200b4ec20e24b17780d5eeb583d9
+Filename: pool/main/n/nginx/nginx-dbg_1.30.9-1~jessie_amd64.deb
+Size: 8249280
+SHA256: 6e31eb4901093ca34eea2c8b8ded4497974badcfd4237290b4587fb6931ebb04
+SHA1: e49043235d04bb94b362262bcdb1fcdf70a7e1dd
+MD5sum: be73dbcf232fe20b7dc69373726d4552
 Description: nginx debug symbols
  This package contains the debugging symbols for nginx.
 
