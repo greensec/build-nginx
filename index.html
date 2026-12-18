@@ -67,19 +67,40 @@
   </p>
 
   <h2>Installation</h2>
-  <p>Import the signing key and add the repository (replace <code>&lt;dist&gt;</code> with <code>jessie</code>, <code>stretch</code>, <code>buster</code> or <code>bullseye</code>):</p>
-<pre><code>curl -fsSL https://greensec.github.io/build-nginx/public.key \
-  | gpg --dearmor -o /etc/apt/keyrings/build-nginx.gpg
+  <p>
+    The helper script does everything: it repairs dead mirror entries (all four suites only exist on
+    archive.debian.org now), installs the https apt transport where needed, configures this repository
+    and the Freexian ELTS repository below, and upgrades the base-system libraries nginx links against:
+  </p>
+<pre><code>wget -qO- https://greensec.github.io/build-nginx/add-repository.sh | sh
 
-echo "deb [signed-by=/etc/apt/keyrings/build-nginx.gpg] \
+apt-get install nginx   # upgrades the nginx.org package in place</code></pre>
+  <p class="muted">
+    Supports jessie, stretch, buster and bullseye (amd64). Source:
+    <a href="https://github.com/greensec/build-nginx/blob/main/add-repository.sh">add-repository.sh</a>.
+  </p>
+
+  <h3>Manual setup (stretch, buster, bullseye)</h3>
+  <p>
+    On stretch first run <code>apt-get install apt-transport-https</code> - its apt has no built-in
+    https method. Then, as root (replace <code>&lt;dist&gt;</code> with the suite codename):
+  </p>
+<pre><code>install -m0755 -d /usr/share/keyrings
+curl -fsSL https://greensec.github.io/build-nginx/public.gpg \
+  -o /usr/share/keyrings/build-nginx.gpg
+chmod 0644 /usr/share/keyrings/build-nginx.gpg
+
+echo "deb [signed-by=/usr/share/keyrings/build-nginx.gpg] \
 https://greensec.github.io/build-nginx/repo &lt;dist&gt; main" \
   &gt; /etc/apt/sources.list.d/build-nginx.list
 
-apt-get update
-apt-get install nginx   # upgrades the nginx.org package in place</code></pre>
+apt-get update</code></pre>
   <p class="muted">
-    Equivalent helper: <a href="https://github.com/greensec/build-nginx/blob/main/add-repository.sh">add-repository.sh</a>
-    (stretch, buster, bullseye - also sets up the Freexian ELTS repo below).
+    Verify the key before use - fingerprint
+    <code>913D23342459EED342AA7C06B6FC89BCBDD49336</code>
+    (<code>gpg --show-keys /usr/share/keyrings/build-nginx.gpg</code>).
+    On <strong>jessie</strong> manual setup differs (apt 1.0 has no <code>signed-by</code> support);
+    use the helper script, which handles it via <code>trusted.gpg.d</code>.
   </p>
 
   <h3>Freexian Extended LTS (required)</h3>
@@ -87,10 +108,12 @@ apt-get install nginx   # upgrades the nginx.org package in place</code></pre>
     All supported suites are end-of-life - Debian ships no more security updates for them. The
     packages are built against <a href="https://www.freexian.com/lts/extended/">Freexian Extended
     LTS</a> variants of the base-system libraries nginx links against (openssl, zlib, pcre), and
-    hosts need that repository anyway for base-system security fixes:
+    their <code>Depends:</code> enforce those patched revisions - hosts must have the ELTS repository
+    configured. The helper script sets it up and upgrades the libraries; manually:
   </p>
 <pre><code>curl -fsSL https://deb.freexian.com/extended-lts/archive-key.gpg \
   -o /usr/share/keyrings/freexian-elts.gpg
+chmod 0644 /usr/share/keyrings/freexian-elts.gpg
 
 echo "deb [signed-by=/usr/share/keyrings/freexian-elts.gpg] \
 https://deb.freexian.com/extended-lts &lt;dist&gt;-lts main contrib non-free" \
@@ -115,12 +138,12 @@ apt-get update</code></pre>
       <li><strong>Architecture:</strong> amd64 only.</li>
       <li><strong>Suites:</strong> jessie, stretch, buster, bullseye; each needs archive.debian.org + Freexian ELTS + this repo to install.</li>
       <li><strong>Version scheme:</strong> <code>&lt;upstream&gt;-&lt;pkgrel&gt;~&lt;dist&gt;</code>, e.g. <code>1.30.8-1~bullseye</code> - identical to the nginx.org scheme, so the packages upgrade cleanly over stale nginx.org installs.</li>
-      <li><strong>Signing:</strong> dedicated GPG key, <a href="public.key">public.key</a>; <code>InRelease</code> is signed.</li>
+      <li><strong>Signing:</strong> GPG key <code>913D23342459EED342AA7C06B6FC89BCBDD49336</code> (<a href="public.key">ascii</a> / <a href="public.gpg">binary</a>); <code>InRelease</code> is signed. The same key also signs the sibling php-build repository.</li>
       <li><strong>Packaging source:</strong> unmodified upstream <a href="https://github.com/nginx/pkg-oss">pkg-oss</a> <code>debian/</code> tree, minus what the EOL toolchains cannot do (debhelper compat is dropped to the distro level; jessie declares PCRE1).</li>
-      <li><strong>Builds:</strong> GitHub Actions matrix builds, one per suite; a daily cron compares against nginx.org and dispatches a rebuild + publish automatically when upstream cuts a new release.</li>
+      <li><strong>Builds:</strong> GitHub Actions matrix builds, one per suite; a cron running every 6 hours compares against nginx.org (including the packaging revision) and dispatches a rebuild + publish automatically when upstream cuts a new release.</li>
       <li><strong>No HTTP/3 (QUIC):</strong> needs OpenSSL 3.x; these dists ship 1.0.x/1.1.x. nginx.org's own builds for these suites never had it either.</li>
       <li><strong>TLS 1.3:</strong> only on buster and bullseye (OpenSSL 1.1.1); stretch (1.1.0) and jessie (1.0.1) are limited to TLS 1.2.</li>
-      <li><strong>Init:</strong> jessie ships the sysvinit script only (debhelper 9 predates <code>dh_installsystemd</code>); stretch and newer get a systemd unit.</li>
+      <li><strong>Init:</strong> all packages ship the sysvinit script and a systemd unit; on jessie (debhelper 9 predates <code>dh_installsystemd</code>) the unit file is present but service enablement goes through the init script.</li>
     </ul>
   </div>
 
