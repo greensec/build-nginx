@@ -3,26 +3,41 @@ name: deploy site
 on:
   push:
     branches: [main]
-    paths: ["site/**"]
+    paths: ["site/**", "add-repository.sh"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Push site/ to gh-pages root
         run: |
           git fetch origin gh-pages || git branch gh-pages HEAD
           git worktree add /tmp/pages gh-pages
           cp -f site/* /tmp/pages/
+          # add-repository.sh lives at the repo root but is served from the
+          # pages root too - the README/site one-liner downloads it from
+          # there, so it must be synced explicitly
+          cp -f add-repository.sh /tmp/pages/
           cd /tmp/pages
           git add .
           git diff --cached --quiet && { echo "no changes"; exit 0; }
           git -c user.name=github-actions -c user.email=actions@github.com \
             commit -m "Sync site/ from main"
-          git push origin gh-pages
+          # apt-repo-action publishes to the same branch - rebase and retry
+          # when a package publish lands between fetch and push
+          for try in 1 2 3; do
+              git push origin gh-pages && exit 0
+              git fetch origin gh-pages
+              git rebase origin/gh-pages
+          done
+          exit 1
