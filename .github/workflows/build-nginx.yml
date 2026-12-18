@@ -1,5 +1,8 @@
 name: build nginx packages
 
+# the check-upstream dedupe matches this title before matrix jobs exist
+run-name: nginx ${{ inputs.nginx_tag != '' && inputs.nginx_tag || 'latest-stable' }} (${{ inputs.dist }})
+
 on:
   workflow_dispatch:
     inputs:
@@ -15,10 +18,9 @@ on:
           - 'bullseye'
           - 'all'
       nginx_tag:
-        description: 'pkg-oss git tag (nginx version-release)'
+        description: 'pkg-oss git tag (empty = newest stable tag, resolved at build time)'
         type: string
-        required: true
-        default: '1.30.7-1'
+        required: false
       release:
         description: 'publish to apt repository'
         type: boolean
@@ -37,16 +39,16 @@ jobs:
       - id: list
         run: |
           if [ "${{ inputs.dist }}" = "all" ]; then
-            echo '["jessie","stretch","buster","bullseye"]' >/tmp/dists.json
+              echo '["jessie","stretch","buster","bullseye"]' >/tmp/dists.json
           else
-            printf '["%s"]\n' "${{ inputs.dist }}" >/tmp/dists.json
+              printf '["%s"]\n' "${{ inputs.dist }}" >/tmp/dists.json
           fi
           cat /tmp/dists.json
           echo "dists=$(cat /tmp/dists.json)" >> "$GITHUB_OUTPUT"
 
   build:
     needs: dists
-    name: "nginx ${{ inputs.nginx_tag }} for ${{ matrix.dist }}"
+    name: "nginx ${{ inputs.nginx_tag != '' && inputs.nginx_tag || 'latest-stable' }} for ${{ matrix.dist }}"
     strategy:
       fail-fast: false
       # serialize matrix jobs at the strategy level - a concurrency group
@@ -65,7 +67,7 @@ jobs:
       # glibc >= 2.28, which stretch does not have. Build in a docker run
       # instead; checkout/publish run on the host.
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Build package
         run: |
@@ -75,33 +77,19 @@ jobs:
             -e DIST -e NGINX_TAG \
             -v "$GITHUB_WORKSPACE:/src" -w /src \
             "$img" \
-            bash -c '
-              set -e
-              case "$DIST" in stretch|buster|bullseye)
-                sed -i -e "/${DIST}-updates/d" -e "/${DIST}-backports/d" \
-                    -e "s|deb\.debian\.org/debian-security|archive.debian.org/debian-security|g" \
-                    -e "s|deb\.debian\.org/debian|archive.debian.org/debian|g" \
-                    -e "s|security\.debian\.org/debian-security|archive.debian.org/debian-security|g" \
-                    /etc/apt/sources.list
-                if [ "$DIST" = stretch ]; then
-                  echo "deb http://archive.debian.org/debian stretch-backports main" \
-                    >>/etc/apt/sources.list
-                fi ;;
-              esac
-              ./scripts/build.sh
-            '
+            ./scripts/build.sh
         env:
           DIST: ${{ matrix.dist }}
           NGINX_TAG: ${{ inputs.nginx_tag }}
 
       - name: Upload deb files
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: "nginx-${{ inputs.nginx_tag }}-${{ matrix.dist }}"
+          name: "nginx-${{ inputs.nginx_tag != '' && inputs.nginx_tag || 'latest-stable' }}-${{ matrix.dist }}"
           path: ./out/*.deb
 
       - name: Publish to gh-pages apt repo
-        uses: smeinecke/apt-repo-action@v2.2.4
+        uses: smeinecke/apt-repo-action@2269d1d083b6209282d80ed37d58dd810ae15b1c # v2.2.4
         if: inputs.release == true
         with:
           github_token: ${{ github.token }}

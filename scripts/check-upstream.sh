@@ -2,6 +2,11 @@
 # Compare the latest nginx.org release against what our gh-pages repo serves
 # for each supported suite.
 #
+# Versions are compared as full Debian upstream versions (e.g. 1.30.9-1,
+# without the ~<dist> suffix): the packaging revision matters - pkg-oss
+# revisions like 1.26.1-2 have fixed the packaging itself (in that case the
+# source tarball verification), so "-1 must not silently satisfy -2".
+#
 # Exit codes: 0 all suites current, 1 behind/missing (a build is needed),
 #             2 a fetch failed (upstream or repo Packages unreachable).
 # When GITHUB_OUTPUT is set, also writes: latest=<ver>, behind=true|false,
@@ -25,11 +30,39 @@ emit() {
     fi
 }
 
-latest=$(curl -fsSL --max-time 15 "$UPSTREAM_URL" \
+# curl's pipe into awk would mask a failed/truncated transfer (pipefail does
+# not help - the pipe is inside the assignment, and a truncated body still
+# parses). Download atomically instead: the content is only ever used when
+# the transfer completed, and a truncated upstream index can otherwise drop
+# exactly the newest - usually security - release from the parsed list.
+fetch() {
+    url=$1
+    out=$(mktemp)
+    if curl -fsSL --retry 3 --retry-delay 2 --max-time 30 -o "$out" "$url" \
+        && [ -s "$out" ]; then
+        cat "$out"
+        rm -f "$out"
+    else
+        rm -f "$out"
+        return 1
+    fi
+}
+
+# strip the ~<dist> suffix, keep the full upstream version incl. revision
+debver() {
+    cut -d'~' -f1
+}
+
+if ! upstream=$(fetch "$UPSTREAM_URL"); then
+    echo "could not fetch upstream nginx.org package index" >&2
+    emit "error=true"
+    exit 2
+fi
+latest=$(printf '%s\n' "$upstream" \
     | awk '$1 == "Package:" {pkg = $2} pkg == "nginx" && $1 == "Version:" {print $2}' \
-    | cut -d- -f1 | sort -Vu | tail -1)
+    | debver | grep -E '^[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$' | sort -Vu | tail -1)
 if [ -z "$latest" ]; then
-    echo "could not fetch latest nginx.org release" >&2
+    echo "could not parse latest nginx.org release from package index" >&2
     emit "error=true"
     exit 2
 fi
@@ -37,14 +70,14 @@ echo "latest nginx.org release: $latest"
 echo
 echo "suite    repo-version          status"
 for dist in $SUITES; do
-    if ! pkgs=$(curl -fsSL --max-time 15 "$REPO_URL/dists/$dist/main/binary-amd64/Packages" 2>/dev/null); then
+    if ! pkgs=$(fetch "$REPO_URL/dists/$dist/main/binary-amd64/Packages"); then
         printf "%-8s %-20s %s\n" "$dist" "?" "ERROR"
         error=1
         continue
     fi
     have=$(printf '%s\n' "$pkgs" \
         | awk '$1 == "Package:" {hit = ($2 == "nginx")} hit && $1 == "Version:" {print $2; exit}' \
-        | cut -d- -f1)
+        | debver)
     if [ -z "$have" ]; then
         printf "%-8s %-20s %s\n" "$dist" "none" "MISSING"
         behind=1
